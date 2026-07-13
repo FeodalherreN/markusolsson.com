@@ -14,30 +14,42 @@
       </nav>
 
       <div id="top" class="hero__card surface">
-        <div class="hero__content">
-          <div class="kicker">
-            <span class="kicker__dot"></span>
-            <span>Software engineering · Malmö</span>
+        <div class="hero__layout">
+          <div class="hero__content">
+            <div class="kicker">
+              <span class="kicker__dot"></span>
+              <span>Software engineering · Malmö</span>
+            </div>
+
+            <h1 class="hero__title">Markus Olsson</h1>
+            <p class="hero__subtitle">Full-stack engineer &amp; solution architect</p>
+
+            <p class="hero__blurb muted">
+              I design and build enterprise .NET, web, and cloud systems—and
+              develop Ulna’s Rust-based engine and multiplayer server.
+            </p>
+
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#work">Explore Ulna</a>
+              <a class="btn btn--ghost" href="#experience">View experience</a>
+            </div>
+
+            <div class="hero__areas" aria-label="Areas of focus">
+              <span>Enterprise .NET</span>
+              <span>Solution architecture</span>
+              <span>Rust systems</span>
+            </div>
           </div>
 
-          <h1 class="hero__title">Markus Olsson</h1>
-          <p class="hero__subtitle">Full-stack engineer &amp; solution architect</p>
-
-          <p class="hero__blurb muted">
-            I design and build enterprise .NET, web, and cloud systems—and
-            develop Ulna’s Rust-based engine and multiplayer server.
-          </p>
-
-          <div class="hero__cta">
-            <a class="btn btn--primary" href="#work">Explore Ulna</a>
-            <a class="btn btn--ghost" href="#experience">View experience</a>
-          </div>
-
-          <div class="hero__areas" aria-label="Areas of focus">
-            <span>Enterprise .NET</span>
-            <span>Solution architecture</span>
-            <span>Rust systems</span>
-          </div>
+          <figure class="hero__portrait">
+            <img
+              src="/portrait.webp"
+              width="640"
+              height="800"
+              decoding="async"
+              alt="Portrait of Markus Olsson"
+            />
+          </figure>
         </div>
       </div>
     </div>
@@ -70,6 +82,15 @@ export default { name: "Header" };
   letter-spacing: -0.12em;
   line-height: 1;
   pointer-events: none;
+}
+
+.hero__layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 18vw, 210px);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
 }
 
 .hero__nav {
@@ -113,9 +134,32 @@ export default { name: "Header" };
 }
 
 .hero__content {
+  max-width: 700px;
+}
+
+.hero__portrait {
   position: relative;
-  z-index: 1;
-  max-width: 760px;
+  margin: 0;
+}
+
+.hero__portrait::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(121, 210, 192, 0.2);
+  border-radius: calc(var(--radius-lg) + 6px);
+  pointer-events: none;
+}
+
+.hero__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
 }
 
 .hero__title {
@@ -188,6 +232,21 @@ export default { name: "Header" };
 
   .hero__card {
     padding: 32px 24px;
+  }
+
+  .hero__layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hero__portrait {
+    grid-row: 1;
+    width: 104px;
+    margin: 0 0 var(--space-5);
+  }
+
+  .hero__content {
+    grid-row: 2;
   }
 
   .hero__title {

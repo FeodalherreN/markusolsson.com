@@ -29,8 +29,8 @@ Date: 2026-07-13
 
 ## Presentation
 
-- Rebuilt the header as a compact identity/navigation area and removed the
-  runtime dependency on the deleted portrait asset.
+- Rebuilt the header as a compact identity/navigation area and added an
+  optimized 36 KB WebP portrait while retaining the typographic identity mark.
 - Moved Ulna directly below the hero so it reads as the flagship project.
 - Introduced a consistent SCSS token system for color, type, spacing, radii,
   shadows, and responsive containers.
@@ -87,8 +87,10 @@ Date: 2026-07-13
 
 ## Pre-existing worktree state
 
-- `package-lock.json` and `src/assets/portrait.png` were already deleted in the
-  local worktree when this work began. Those user-owned deletions were preserved
-  and were not included in these commits. The committed deployment history
-  still contains `package-lock.json`, which the existing `npm ci` workflow
-  requires.
+- `package-lock.json` was already deleted in the local worktree when this work
+  began. That user-owned deletion was preserved and was not included in these
+  commits. The committed deployment history still contains `package-lock.json`,
+  which the existing `npm ci` workflow requires.
+- `src/assets/portrait.png` was also initially deleted, but that removal was
+  later confirmed to be unintentional. The original is restored and retained;
+  the page uses a smaller optimized WebP derivative.
