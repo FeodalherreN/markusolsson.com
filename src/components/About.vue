@@ -41,15 +41,21 @@ export default { name: "About" };
 
 <style scoped>
 .about {
-  padding: 22px;
+  padding: clamp(24px, 4vw, 40px);
 }
+
 .about__inner {
-  padding: 8px 6px;
+  max-width: 820px;
 }
+
+.about__inner > p {
+  font-size: 16px;
+}
+
 .about__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 14px;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
 }
 </style>

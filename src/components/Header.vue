@@ -1,49 +1,42 @@
 <template>
   <header class="hero">
-    <div class="container hero__inner">
-      <div class="hero__card surface">
-        <nav class="hero__nav" aria-label="Primary navigation">
-          <a href="#about">About</a>
+    <div class="container">
+      <nav class="hero__nav" aria-label="Primary navigation">
+        <a class="hero__brand mono" href="#top" aria-label="Markus Olsson, home">
+          MO<span aria-hidden="true">.</span>
+        </a>
+        <div class="hero__nav-links">
           <a href="#work">Work</a>
+          <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
-        </nav>
+        </div>
+      </nav>
 
-        <div class="hero__grid">
-          <div class="hero__media">
-            <img
-              src="../assets/portrait.png"
-              class="profile-picture"
-              alt="Profile picture"
-            />
-            <div class="profile-ring" aria-hidden="true"></div>
+      <div id="top" class="hero__card surface">
+        <div class="hero__content">
+          <div class="kicker">
+            <span class="kicker__dot"></span>
+            <span>Software engineering · Malmö</span>
           </div>
 
-          <div class="hero__content">
-            <div class="kicker">
-              <span class="kicker__dot"></span>
-              <span class="mono">console.log</span>
-              <span class="muted">( "hello" )</span>
-            </div>
+          <h1 class="hero__title">Markus Olsson</h1>
+          <p class="hero__subtitle">Full-stack engineer &amp; solution architect</p>
 
-            <h1 class="hero__title">Markus Olsson</h1>
-            <p class="hero__subtitle">Full-stack engineer &amp; solution architect</p>
+          <p class="hero__blurb muted">
+            I design and build enterprise .NET, web, and cloud systems—and
+            develop Ulna’s Rust-based engine and multiplayer server.
+          </p>
 
-            <p class="hero__blurb muted">
-              I design and build enterprise .NET, web, and cloud systems—and
-              develop Ulna’s Rust-based engine and multiplayer server.
-            </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#work">Explore Ulna</a>
+            <a class="btn btn--ghost" href="#experience">View experience</a>
+          </div>
 
-            <div class="hero__cta">
-              <a class="btn btn--primary" href="#work">View selected work</a>
-              <a class="btn btn--ghost" href="#experience">View experience</a>
-            </div>
-
-            <div class="hero__terminal" aria-hidden="true">
-              <span class="mono">$</span>
-              <span class="mono"> npm run build</span>
-              <span class="cursor"></span>
-            </div>
+          <div class="hero__areas" aria-label="Areas of focus">
+            <span>Enterprise .NET</span>
+            <span>Solution architecture</span>
+            <span>Rust systems</span>
           </div>
         </div>
       </div>
@@ -57,126 +50,156 @@ export default { name: "Header" };
 
 <style lang="scss" scoped>
 .hero {
-  padding: 40px 0 10px;
-}
-
-.hero__inner {
-  padding-top: 16px;
+  padding: var(--space-7) 0 0;
 }
 
 .hero__card {
-  padding: 26px;
+  position: relative;
+  padding: clamp(34px, 7vw, 76px);
+  overflow: hidden;
+}
+
+.hero__card::after {
+  content: "MO";
+  position: absolute;
+  right: clamp(20px, 5vw, 64px);
+  bottom: -0.22em;
+  color: rgba(122, 211, 193, 0.045);
+  font-size: clamp(140px, 24vw, 270px);
+  font-weight: 750;
+  letter-spacing: -0.12em;
+  line-height: 1;
+  pointer-events: none;
 }
 
 .hero__nav {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 20px;
-  margin: -4px 58px 20px 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: 0 var(--space-2) var(--space-5);
   font-size: 13px;
   font-weight: 600;
 }
 
-.hero__nav a {
+.hero__nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: clamp(14px, 3vw, 28px);
+}
+
+.hero__nav-links a {
   color: var(--muted);
 }
 
-.hero__nav a:hover {
+.hero__nav-links a:hover {
   color: var(--text);
 }
 
-.hero__grid {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 26px;
-  align-items: center;
+.hero__brand {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
 }
 
-.hero__media {
+.hero__brand span {
+  color: var(--accent);
+}
+
+.hero__brand:hover {
+  text-decoration: none;
+}
+
+.hero__content {
   position: relative;
-  display: grid;
-  place-items: center;
-  padding: 10px;
-}
-
-.profile-picture {
-  width: 190px;
-  height: 190px;
-  border-radius: 999px;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
-}
-
-.profile-ring {
-  position: absolute;
-  inset: -8px;
-  border-radius: 999px;
-  border: 1px solid rgba(87, 226, 229, 0.22);
-  box-shadow: 0 0 0 8px rgba(87, 226, 229, 0.06);
-  pointer-events: none;
+  z-index: 1;
+  max-width: 760px;
 }
 
 .hero__title {
-  font-size: clamp(34px, 4vw, 48px);
-  line-height: 1.05;
-  margin-top: 12px;
+  margin-top: var(--space-4);
+  font-size: clamp(44px, 7vw, 76px);
+  font-weight: 720;
+  line-height: 0.98;
 }
 
 .hero__subtitle {
-  margin-top: 8px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.78);
+  margin-top: var(--space-3);
+  color: var(--text-soft);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 520;
 }
 
 .hero__blurb {
-  margin-top: 14px;
-  max-width: 56ch;
+  max-width: 62ch;
+  margin-top: var(--space-5);
+  font-size: clamp(17px, 2vw, 20px);
 }
 
 .hero__cta {
-  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
 }
 
-.hero__terminal {
-  margin-top: 16px;
-  padding: 10px 12px;
-  width: fit-content;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.22);
-  color: rgba(255, 255, 255, 0.78);
+.hero__areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.cursor {
-  display: inline-block;
-  width: 10px;
-  height: 16px;
-  margin-left: 6px;
-  background: rgba(87, 226, 229, 0.85);
-  border-radius: 2px;
-  vertical-align: -2px;
-  animation: blink 1.05s steps(1) infinite;
+.hero__areas span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
-@keyframes blink {
-  50% { opacity: 0; }
+.hero__areas span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-2);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
+  .hero {
+    padding-top: var(--space-5);
+  }
+
   .hero__nav {
-    justify-content: center;
-    margin: 0 44px 22px;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-bottom: var(--space-4);
   }
-  .hero__grid {
-    grid-template-columns: 1fr;
-    text-align: center;
+
+  .hero__nav-links {
+    gap: 10px 16px;
   }
-  .hero__terminal { margin-left: auto; margin-right: auto; }
-  .hero__cta { justify-content: center; }
+
+  .hero__card {
+    padding: 32px 24px;
+  }
+
+  .hero__title {
+    font-size: clamp(40px, 13vw, 54px);
+  }
+
+  .hero__cta .btn {
+    flex: 1 1 150px;
+  }
+
+  .hero__areas {
+    gap: 10px 16px;
+  }
 }
 </style>

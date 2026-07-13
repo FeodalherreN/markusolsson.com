@@ -80,47 +80,97 @@ export default {
 
 <style lang="scss" scoped>
 .experience {
-  padding: 22px;
+  padding: clamp(24px, 4vw, 40px);
 }
 
 .experience__head {
-  padding: 8px 6px 0;
+  max-width: 760px;
 }
 
 .experience__hint {
-  margin-top: -6px;
+  margin-top: calc(var(--space-3) * -1);
   font-size: 14px;
 }
 
 .experience__timeline {
-  margin-top: 18px;
-  padding: 8px 0 6px;
+  margin-top: var(--space-6);
+  padding: var(--space-2) 0 0;
 }
 
 /* timeline-vuejs overrides */
-::v-deep .timeline-container {
-  background: transparent;
+::v-deep .timeline {
+  max-width: none !important;
 }
-::v-deep .timeline-item {
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+
+::v-deep .timeline .wrapper-item {
+  grid-template-columns: 90px minmax(0, 1fr) !important;
+  margin-bottom: var(--space-4);
 }
-::v-deep .timeline-item:hover {
-  border-color: rgba(87, 226, 229, 0.22);
+
+::v-deep .section-year {
+  padding: 16px 14px;
+  color: var(--text-soft);
+  font-size: 16px;
 }
-::v-deep .timeline-item-title {
-  color: rgba(255, 255, 255, 0.92);
+
+::v-deep .timeline-item .item {
+  border: 1px solid var(--border);
+  border-left: 2px solid rgba(121, 210, 192, 0.6);
+  border-radius: var(--radius-md);
+  background: rgba(8, 12, 17, 0.42);
+  box-shadow: none;
+  padding: 18px 20px;
 }
-::v-deep .timeline-item-date {
-  color: rgba(255, 255, 255, 0.58);
+
+::v-deep .timeline-item .item:hover {
+  border-color: rgba(121, 210, 192, 0.26);
 }
-::v-deep .timeline-item-description {
-  color: rgba(255, 255, 255, 0.72);
+
+::v-deep .timeline-item .title-item {
+  color: var(--text);
+  font-weight: 650;
 }
-::v-deep .timeline-item-dot {
-  background: linear-gradient(180deg, rgba(87, 226, 229, 1), rgba(253, 92, 99, 1));
-  box-shadow: 0 0 0 5px rgba(87, 226, 229, 0.12);
+
+::v-deep .timeline-item .date-item {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+}
+
+::v-deep .timeline-item .description-item {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+::v-deep .timeline-item .dot {
+  top: 25px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(121, 210, 192, 0.1);
+}
+
+@media (max-width: 600px) {
+  .experience {
+    padding: 28px 20px;
+  }
+
+  ::v-deep .timeline .wrapper-item {
+    display: block !important;
+  }
+
+  ::v-deep .timeline .section-year {
+    display: block !important;
+    padding: 0 0 var(--space-2) 2px;
+    font-size: 14px;
+  }
+
+  ::v-deep .timeline-item .item {
+    padding: var(--space-4);
+  }
 }
 </style>

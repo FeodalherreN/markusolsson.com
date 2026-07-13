@@ -49,7 +49,7 @@ export default {
 
 <style lang="scss" scoped>
 .skills {
-  padding: 28px;
+  padding: clamp(24px, 4vw, 40px);
 }
 
 .skills__intro {
@@ -59,27 +59,29 @@ export default {
 .skills__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 24px;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
 }
 
 .skills__grid section {
-  padding: 18px;
+  padding: var(--space-5);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: rgba(7, 10, 18, 0.42);
+  background: rgba(8, 12, 17, 0.42);
 }
 
 .skills__grid h3 {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
   color: var(--text);
   font-size: 14px;
+  font-weight: 650;
 }
 
 .skills__grid p {
   margin: 0;
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.6;
 }
 
 @media (max-width: 780px) {
@@ -90,7 +92,7 @@ export default {
 
 @media (max-width: 520px) {
   .skills {
-    padding: 22px;
+    padding: 28px 20px;
   }
 
   .skills__grid {

@@ -82,74 +82,89 @@ export default { name: "Projects" };
 
 <style lang="scss" scoped>
 .project {
-  padding: 28px;
+  position: relative;
+  padding: clamp(26px, 5vw, 48px);
   overflow: hidden;
+}
+
+.project::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent 72%);
 }
 
 .project__intro {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .project__eyebrow {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
   color: var(--accent);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
 .project__title {
-  font-size: clamp(24px, 3vw, 34px);
-  line-height: 1.2;
+  font-size: clamp(28px, 4.5vw, 46px);
+  font-weight: 680;
+  line-height: 1.08;
 }
 
 .project__link {
   flex: 0 0 auto;
-  margin-top: 8px;
+  margin-top: var(--space-2);
 }
 
 .project__summary {
   max-width: 72ch;
-  margin: 20px 0 0;
+  margin: var(--space-5) 0 0;
+  color: var(--text-soft);
+  font-size: 17px;
 }
 
 .project__stack {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin: 26px 0 0;
-  padding: 1px;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 0;
+  padding: 0;
   border-radius: var(--radius-md);
-  background: var(--border);
-  overflow: hidden;
+  background: transparent;
 }
 
 .project__stack > div {
-  padding: 18px;
-  background: rgba(7, 10, 18, 0.82);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(8, 12, 17, 0.48);
 }
 
 .project__stack dt {
-  margin-bottom: 5px;
+  margin-bottom: var(--space-2);
   color: var(--text);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .project__stack dd {
   margin: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 .project__gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 26px;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
 }
 
 .project__gallery figure {
@@ -162,20 +177,23 @@ export default { name: "Projects" };
   height: auto;
   aspect-ratio: 8 / 5;
   object-fit: cover;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   background: var(--bg);
 }
 
 .project__gallery figcaption {
-  margin-top: 8px;
+  margin-top: var(--space-2);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 @media (max-width: 700px) {
   .project {
-    padding: 22px;
+    padding: 28px 20px 22px;
   }
 
   .project__intro {
@@ -183,12 +201,17 @@ export default { name: "Projects" };
   }
 
   .project__link {
-    margin-top: 18px;
+    width: 100%;
+    margin-top: var(--space-5);
   }
 
   .project__stack,
   .project__gallery {
     grid-template-columns: 1fr;
+  }
+
+  .project__gallery {
+    gap: var(--space-5);
   }
 }
 </style>

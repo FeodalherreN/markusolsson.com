@@ -31,14 +31,14 @@ export default {
 
 <style scoped>
 .app-footer {
-  padding: 26px 0 34px;
+  padding: var(--space-5) 0 var(--space-7);
 }
 .app-footer__inner {
-  padding: 16px 18px;
+  padding: var(--space-4) var(--space-5);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4);
 }
 .app-footer__left small {
   display: block;

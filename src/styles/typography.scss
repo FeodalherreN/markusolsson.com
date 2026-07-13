@@ -1,51 +1,64 @@
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   margin: 0;
-  letter-spacing: -0.02em;
+  color: var(--text);
+  letter-spacing: -0.035em;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
 }
 
 .header {
-  display: inline-block;
-  font-size: clamp(22px, 2.2vw, 28px);
-  padding: 0 0 10px;
-  margin: 0 0 18px;
   position: relative;
+  display: inline-block;
+  margin: 0 0 var(--space-5);
+  padding: 0 0 var(--space-3);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 680;
+  line-height: 1.15;
 }
 
 .header::after {
   content: "";
   position: absolute;
-  left: 0;
   bottom: 0;
-  width: 88px;
-  height: 4px;
+  left: 0;
+  width: 52px;
+  height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  opacity: 0.95;
+  background: var(--accent);
 }
 
-p { margin: 0 0 12px; }
+p {
+  margin: 0 0 var(--space-4);
+}
 
-code, .mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 0.95em;
+code,
+.mono {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.94em;
 }
 
 .badge {
   display: inline-flex;
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--muted);
-  font-size: 12px;
-  gap: 8px;
   align-items: center;
+  gap: var(--space-2);
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 560;
 }
 
 .badge__spark {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: var(--accent-2);
-  box-shadow: 0 0 0 4px rgba(253, 92, 99, 0.14);
 }
