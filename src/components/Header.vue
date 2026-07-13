@@ -2,6 +2,12 @@
   <header class="hero">
     <div class="container hero__inner">
       <div class="hero__card surface">
+        <nav class="hero__nav" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+        </nav>
+
         <div class="hero__grid">
           <div class="hero__media">
             <img
@@ -28,8 +34,8 @@
             </p>
 
             <div class="hero__cta">
-              <a class="btn btn--primary" href="#experience">View experience</a>
-              <a class="btn btn--ghost" href="#about">About me</a>
+              <a class="btn btn--primary" href="#work">View selected work</a>
+              <a class="btn btn--ghost" href="#experience">View experience</a>
             </div>
 
             <div class="hero__terminal" aria-hidden="true">
@@ -59,6 +65,23 @@ export default { name: "Header" };
 
 .hero__card {
   padding: 26px;
+}
+
+.hero__nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  margin: -4px 58px 20px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero__nav a {
+  color: var(--muted);
+}
+
+.hero__nav a:hover {
+  color: var(--text);
 }
 
 .hero__grid {
@@ -143,6 +166,10 @@ export default { name: "Header" };
 }
 
 @media (max-width: 768px) {
+  .hero__nav {
+    justify-content: center;
+    margin: 0 44px 22px;
+  }
   .hero__grid {
     grid-template-columns: 1fr;
     text-align: center;
