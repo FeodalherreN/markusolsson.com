@@ -6,6 +6,7 @@
           <a href="#about">About</a>
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
         </nav>
 
         <div class="hero__grid">
@@ -26,11 +27,11 @@
             </div>
 
             <h1 class="hero__title">Markus Olsson</h1>
-            <p class="hero__subtitle">Software Engineer</p>
+            <p class="hero__subtitle">Full-stack engineer &amp; solution architect</p>
 
             <p class="hero__blurb muted">
-              I build reliable products with a soft spot for clean architecture,
-              performance, and delightful UI details.
+              I design and build enterprise .NET, web, and cloud systems—and
+              develop Ulna’s Rust-based engine and multiplayer server.
             </p>
 
             <div class="hero__cta">
@@ -69,6 +70,7 @@ export default { name: "Header" };
 
 .hero__nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 20px;
   margin: -4px 58px 20px 0;

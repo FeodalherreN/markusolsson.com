@@ -3,7 +3,7 @@
     <div class="container app-footer__inner surface">
       <div class="app-footer__left">
         <div class="mono muted">© {{ year }} Markus Olsson</div>
-        <small class="muted">Built with Vue • Designed with care</small>
+        <small class="muted">Vue 2 · Deployed on Azure Static Web Apps</small>
       </div>
 
       <div class="app-footer__right">
@@ -13,7 +13,7 @@
           target="_blank"
           rel="noreferrer"
         >
-          GitHub
+          View site source on GitHub
         </a>
       </div>
     </div>

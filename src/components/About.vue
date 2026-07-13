@@ -3,28 +3,31 @@
     <div class="container">
       <div class="surface surface--hover about">
         <div class="about__inner">
-          <h2 class="header">Who am I?</h2>
+          <h2 class="header">Full-stack, end to end</h2>
 
           <p class="muted">
-            I’m a developer who enjoys going deep in the jungle of tech — but I
-            also care a lot about <span class="mono">UX</span>,
-            <span class="mono">design systems</span>, and shipping work that
-            feels polished.
+            I’m a full-stack developer with an enterprise .NET background
+            spanning e-commerce, payments, and CMS work for major Nordic
+            brands. My roles have ranged from hands-on development to CTO and
+            solution architect, with responsibility for technical direction
+            and delivery.
           </p>
 
           <p class="muted">
-            Professionally I do web development, but I don’t like to limit
-            myself to any specific technology or side of the stack. On my spare
-            time I like to hit the gym, go on afterworks, and learn new things.
-            My newest passion is
+            I work across backend services, cloud infrastructure, web
+            interfaces, UX, and design systems. Outside client work, I go
+            deeper into systems programming through
+            <a href="#work">Ulna</a> and
             <a href="https://www.rust-lang.org/" target="_blank" rel="noreferrer">Rust</a>.
+            Away from the keyboard, I make time for the gym, after-work
+            gatherings, and learning new things.
           </p>
 
           <div class="about__chips" aria-label="Highlights">
-            <span class="badge"><span class="badge__spark"></span>Frontend</span>
-            <span class="badge"><span class="badge__spark"></span>Backend</span>
-            <span class="badge"><span class="badge__spark"></span>Cloud</span>
-            <span class="badge"><span class="badge__spark"></span>Design-minded</span>
+            <span class="badge"><span class="badge__spark"></span>Solution architecture</span>
+            <span class="badge"><span class="badge__spark"></span>Full-stack delivery</span>
+            <span class="badge"><span class="badge__spark"></span>Technical leadership</span>
+            <span class="badge"><span class="badge__spark"></span>Systems development</span>
           </div>
         </div>
       </div>

@@ -12,6 +12,7 @@
       <About />
       <Projects />
       <Experience />
+      <Skills />
     </main>
 
     <Footer />
@@ -25,10 +26,19 @@ import Footer from "./components/Footer.vue";
 import Header from "./components/Header.vue";
 import GithubLink from "./components/GithubLink.vue";
 import Projects from "./components/Projects.vue";
+import Skills from "./components/Skills.vue";
 
 export default {
   name: "App",
-  components: { About, Experience, Footer, Header, GithubLink, Projects },
+  components: {
+    About,
+    Experience,
+    Footer,
+    Header,
+    GithubLink,
+    Projects,
+    Skills,
+  },
 };
 </script>
 

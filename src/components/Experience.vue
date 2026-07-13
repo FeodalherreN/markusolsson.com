@@ -5,7 +5,7 @@
         <div class="experience__head">
           <h2 class="header">Experience</h2>
           <div class="muted experience__hint">
-            A quick timeline of where I’ve been building things.
+            Product development, consulting, technical leadership, and solution architecture.
           </div>
         </div>
 
@@ -34,43 +34,43 @@ export default {
           from: new Date(2022, 1),
           title: "Developer at Softhouse",
           description:
-            "Consultant at Softhouse, working as a solution architect at Skånetrafiken in Malmö. (C#, WPF, Azure, Kubernetes, Devops, Angular)",
+            "Consultant at Softhouse, serving as a solution architect at Skånetrafiken in Malmö. C#, WPF, Azure, Kubernetes, DevOps and Angular.",
         },
         {
           from: new Date(2020, 5),
           title: "Developer at Telenor",
           description:
-            "Worked with telenor.se using C#, Episerver, AWS (Elastic Beanstalk, Cloudwatch), ASP.NET, Docker and Vue.",
+            "Worked on telenor.se using C#, Episerver, ASP.NET, Vue, Docker and AWS services including Elastic Beanstalk and CloudWatch.",
         },
         {
           from: new Date(2018, 9),
           title: "CTO and consultant at Digital Spark",
           description:
-            "Co-founded a consultant company. Responsible for technical delivery and knowledge development, while consulting at Telenor.",
+            "Co-founded the consultancy. Led technical delivery and knowledge development while consulting at Telenor.",
         },
         {
           from: new Date(2016, 10),
           title: "Consultant at XLENT",
           description:
-            "Resource consultant for Assembly, Kunskapsskolan, Interflora, Tunstall and Telenor. Tech: .NET, Java, Node.js, Episerver, Golang, Vue, AngularJS and SQL.",
+            "Resource consultant for Assembly, Kunskapsskolan, Interflora, Tunstall and Telenor. Worked with .NET, Java, Node.js, Episerver, Golang, Vue, AngularJS and SQL.",
         },
         {
           from: new Date(2016, 3),
           title: "Consultant at Axians",
           description:
-            "Web/API development for IAM projects using Forefront Identity Manager (now Microsoft Identity Manager). Synced identity data across customer systems and kept everything consistent.",
+            "Built web applications and APIs for IAM projects using Forefront Identity Manager, now Microsoft Identity Manager. Synchronized identity data across customer systems and kept it consistent.",
         },
         {
           from: new Date(2015, 9),
           title: "Developer at Cloudfinder",
           description:
-            "First real job — learned a ton from senior colleagues. Built a cloud file search/versioning product (Box, Office 365, Salesforce, Google). Tech: Java, C#, Docker, Elasticsearch and MongoDB.",
+            "My first developer job, learning from senior colleagues. Built a cloud file search and versioning product spanning Box, Office 365, Salesforce and Google. Java, C#, Docker, Elasticsearch and MongoDB.",
         },
         {
           from: new Date(2014, 6),
           title: "Trainee at CGI",
           description:
-            "Summer trainee while in school. Modernized internal salary UIs using DevExpress components.",
+            "Summer trainee while in school. Modernized internal salary interfaces using DevExpress components.",
         },
       ],
     };
