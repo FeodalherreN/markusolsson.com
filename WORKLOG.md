@@ -1,0 +1,94 @@
+# Worklog
+
+Date: 2026-07-13
+
+## Ulna project
+
+- Added a first-class Selected Work section and linked it from the primary
+  navigation and hero.
+- Presented Ulna as an actively developed 2D isometric MMORPG with its system
+  boundaries made explicit: Rust and Bevy ECS for the engine and authoritative
+  multiplayer server, Lua for content scripting, Python for deterministic
+  generation and validation tooling, and Next.js on Vercel for the companion
+  site.
+- Added a prominent link to <https://ulna-web.vercel.app/>.
+- Selected recent 1280×800 Stonebrook Market and Ashen Seal gameplay captures
+  from the read-only Ulna review output, copied them into this repository, and
+  converted them to optimized WebP assets (approximately 240 KB and 168 KB).
+
+## Copy
+
+- Reworked the hero and About copy around full-stack delivery, solution
+  architecture, technical leadership, enterprise .NET work, and systems
+  development.
+- Tightened every experience entry without changing roles, companies, dates,
+  clients, or technology claims.
+- Replaced the empty Skills placeholder with a factual summary drawn from the
+  existing experience history and the Ulna stack.
+- Updated footer text and link labels to be more specific.
+
+## Presentation
+
+- Rebuilt the header as a compact identity/navigation area and removed the
+  runtime dependency on the deleted portrait asset.
+- Moved Ulna directly below the hero so it reads as the flagship project.
+- Introduced a consistent SCSS token system for color, type, spacing, radii,
+  shadows, and responsive containers.
+- Refined the dark palette, contrast, typography scale, focus states, buttons,
+  cards, project gallery, timeline, skills grid, and footer.
+- Removed the external Google font and Bootstrap stylesheet; the site now uses
+  a fast system-font stack and its own SCSS only.
+- Added reduced-motion handling and native dark color-scheme support.
+- Verified layouts at 375 px, 768 px, and 1440 px without horizontal overflow.
+
+## SEO and semantics
+
+- Added a complete title, description, canonical URL, Open Graph metadata,
+  Twitter card metadata, and a real 1200×630 social preview image using an Ulna
+  gameplay capture.
+- Replaced the default favicon with SVG, ICO, 32×32 PNG, Apple touch, 192×192,
+  and 512×512 variants plus a web manifest.
+- Added JSON-LD entries for Markus Olsson (`Person`) and Ulna
+  (`SoftwareApplication`).
+- Kept and verified `robots.txt`; corrected the sitemap namespace and added a
+  last-modified date.
+- Verified a single `h1`, ordered heading levels, section labels, descriptive
+  links, and alt text for every content image.
+- Expanded the initial `index.html` fallback with the essential name, role,
+  Ulna description, and direct Ulna/GitHub links.
+- Documented the client-rendering tradeoff in `README.md`.
+
+## Validation
+
+- Used Node 16.20.2 and npm 8.19.4, matching `.nvmrc` and the deployment
+  workflow.
+- `npm run lint` passes.
+- `npm run build` passes without build warnings and produces the existing
+  deployable `dist/` structure expected by Azure Static Web Apps.
+- Verified the production output through a local HTTP server: all sections and
+  images render, navigation anchors work, the browser console is clean, SEO
+  assets return HTTP 200 with correct content types, and the Ulna site returns
+  HTTP 200.
+- Left `.github/workflows/blank.yml` unchanged; it continues to install with
+  `npm ci`, build with Node 16, and upload `dist/`.
+
+## Deferred recommendations
+
+- Full build-time prerendering was not added. A browser-backed prerender step
+  would introduce a Chromium dependency and additional failure modes into the
+  current Vue CLI 4 / Node 16 deployment pipeline. The static fallback covers
+  essential discovery without changing deployment behavior.
+- A future migration to a modern statically rendered framework would make the
+  complete portfolio available in the initial HTML response and is preferable
+  to layering more build tooling onto this Vue 2 application.
+- A separate dependency-upgrade project is recommended for Vue, Vue CLI, Node,
+  and the legacy transitive dependency tree. It was intentionally kept out of
+  this presentation and content pass.
+
+## Pre-existing worktree state
+
+- `package-lock.json` and `src/assets/portrait.png` were already deleted in the
+  local worktree when this work began. Those user-owned deletions were preserved
+  and were not included in these commits. The committed deployment history
+  still contains `package-lock.json`, which the existing `npm ci` workflow
+  requires.
