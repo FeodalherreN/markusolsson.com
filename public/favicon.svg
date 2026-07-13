@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Markus Olsson">
+  <rect width="64" height="64" rx="14" fill="#111922" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#79d2c0" stroke-width="3" />
+  <path fill="#f1f5f7" d="M13 47V17h8.5L32 37.3 42.5 17H51v30h-7V28.5L35 47h-6L20 28.5V47z" />
+  <circle cx="51" cy="51" r="3.5" fill="#79d2c0" />
+</svg>

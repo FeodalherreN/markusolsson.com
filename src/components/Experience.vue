@@ -1,9 +1,9 @@
 <template>
-  <section id="experience" class="section">
+  <section id="experience" class="section" aria-labelledby="experience-title">
     <div class="container">
       <div class="surface experience">
         <div class="experience__head">
-          <h2 class="header">Experience</h2>
+          <h2 id="experience-title" class="header">Experience</h2>
           <div class="muted experience__hint">
             Product development, consulting, technical leadership, and solution architecture.
           </div>

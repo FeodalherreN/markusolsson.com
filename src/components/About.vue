@@ -1,9 +1,9 @@
 <template>
-  <section id="about" class="section">
+  <section id="about" class="section" aria-labelledby="about-title">
     <div class="container">
       <div class="surface surface--hover about">
         <div class="about__inner">
-          <h2 class="header">Full-stack, end to end</h2>
+          <h2 id="about-title" class="header">Full-stack, end to end</h2>
 
           <p class="muted">
             I’m a full-stack developer with an enterprise .NET background
