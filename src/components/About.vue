@@ -89,17 +89,6 @@ export default { name: "About" };
     linear-gradient(150deg, rgba(20, 32, 39, 0.96), rgba(9, 14, 20, 0.96));
 }
 
-.about__statement::before {
-  content: "↳";
-  position: absolute;
-  right: 30px;
-  bottom: -34px;
-  color: rgba(124, 226, 201, 0.07);
-  font-size: 190px;
-  font-weight: 300;
-  line-height: 1;
-}
-
 .about__statement > p {
   position: relative;
   z-index: 1;
