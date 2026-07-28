@@ -1,56 +1,114 @@
 <template>
-  <header class="hero">
+  <header id="top" class="hero">
     <div class="container">
       <nav class="hero__nav" aria-label="Primary navigation">
-        <a class="hero__brand mono" href="#top" aria-label="Markus Olsson, home">
-          MO<span aria-hidden="true">.</span>
+        <a class="hero__brand" href="#top" aria-label="Markus Olsson, home">
+          <svg
+            class="hero__mark"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect width="32" height="32" rx="9"></rect>
+            <circle cx="16" cy="16" r="10.25"></circle>
+            <path d="M9.5 21.5V10l6.5 6.2 6.5-6.2v11.5"></path>
+            <circle class="hero__mark-dot" cx="25.5" cy="6.5" r="2"></circle>
+          </svg>
+          <span>Markus Olsson</span>
         </a>
+
         <div class="hero__nav-links">
           <a href="#work">Work</a>
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
+          <a
+            class="hero__nav-ulna"
+            href="https://playulna.com/"
+            target="_blank"
+            rel="noopener"
+          >
+            Play Ulna <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </nav>
 
-      <div id="top" class="hero__card surface">
-        <div class="hero__layout">
-          <div class="hero__content">
-            <div class="kicker">
-              <span class="kicker__dot"></span>
-              <span>Software engineering · Malmö</span>
-            </div>
+      <div class="hero__stage">
+        <div class="hero__content">
+          <p class="hero__eyebrow mono">
+            Full-stack engineering · Solution architecture · Malmö
+          </p>
 
-            <h1 class="hero__title">Markus Olsson</h1>
-            <p class="hero__subtitle">Full-stack engineer &amp; solution architect</p>
+          <h1 class="hero__title">Markus Olsson</h1>
+          <p class="hero__statement">
+            Architecture in the large.<br />
+            <span>Code in the details.</span>
+          </p>
 
-            <p class="hero__blurb muted">
-              I design and build enterprise .NET, web, and cloud systems—and
-              develop Ulna’s Rust-based engine and multiplayer server.
-            </p>
+          <p class="hero__blurb">
+            I design and ship .NET, web, and cloud systems across e-commerce,
+            payments, CMS, and public transport. Outside client work, I’m
+            building Ulna’s game engine and authoritative multiplayer server in
+            Rust.
+          </p>
 
-            <div class="hero__cta">
-              <a class="btn btn--primary" href="#work">Explore Ulna</a>
-              <a class="btn btn--ghost" href="#experience">View experience</a>
-            </div>
-
-            <div class="hero__areas" aria-label="Areas of focus">
-              <span>Enterprise .NET</span>
-              <span>Solution architecture</span>
-              <span>Rust systems</span>
-            </div>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#work">
+              See selected work
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn btn--ghost" href="#experience">View experience</a>
           </div>
 
-          <figure class="hero__portrait">
-            <img
-              src="/portrait.webp"
-              width="640"
-              height="800"
-              decoding="async"
-              alt="Portrait of Markus Olsson"
-            />
-          </figure>
+          <ul class="hero__areas" aria-label="Areas of focus">
+            <li>Enterprise .NET</li>
+            <li>Cloud platforms</li>
+            <li>Rust &amp; Bevy</li>
+          </ul>
         </div>
+
+        <div class="hero__visual">
+          <figure class="hero__portrait">
+            <div class="hero__portrait-frame">
+              <img
+                src="/portrait.webp"
+                width="640"
+                height="800"
+                decoding="async"
+                fetchpriority="high"
+                alt="Portrait of Markus Olsson"
+              />
+            </div>
+            <figcaption>
+              <span class="mono">Based in Malmö</span>
+              <strong>Engineer · Architect · Builder</strong>
+            </figcaption>
+          </figure>
+
+          <a
+            class="hero__now"
+            href="https://playulna.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Visit Ulna at playulna.com"
+          >
+            <span class="hero__now-label">
+              <span class="status-dot" aria-hidden="true"></span>
+              Now building
+            </span>
+            <strong>Ulna</strong>
+            <span>Rust · Bevy ECS · Lua · Python</span>
+            <span class="hero__now-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__rail" aria-hidden="true">
+      <div class="container hero__rail-inner mono">
+        <span>01 / Enterprise systems</span>
+        <span>02 / Technical leadership</span>
+        <span>03 / Product engineering</span>
+        <span>04 / Systems programming</span>
       </div>
     </div>
   </header>
@@ -62,124 +120,154 @@ export default { name: "Header" };
 
 <style lang="scss" scoped>
 .hero {
-  padding: var(--space-7) 0 0;
-}
-
-.hero__card {
   position: relative;
-  padding: clamp(34px, 7vw, 76px);
   overflow: hidden;
 }
 
-.hero__card::after {
-  content: "MO";
+.hero::before {
+  content: "";
   position: absolute;
-  right: clamp(20px, 5vw, 64px);
-  bottom: -0.22em;
-  color: rgba(122, 211, 193, 0.045);
-  font-size: clamp(140px, 24vw, 270px);
-  font-weight: 750;
-  letter-spacing: -0.12em;
-  line-height: 1;
+  top: 132px;
+  left: 50%;
+  width: min(92vw, 1320px);
+  height: 640px;
+  border: 1px solid rgba(124, 226, 201, 0.08);
+  border-radius: 50%;
+  transform: translateX(-50%) rotate(-8deg);
   pointer-events: none;
 }
 
-.hero__layout {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(150px, 18vw, 210px);
-  gap: clamp(32px, 5vw, 64px);
-  align-items: center;
-}
-
 .hero__nav {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 82px;
   gap: var(--space-5);
-  padding: 0 var(--space-2) var(--space-5);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.hero__nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: clamp(14px, 3vw, 28px);
-}
-
-.hero__nav-links a {
-  color: var(--muted);
-}
-
-.hero__nav-links a:hover {
-  color: var(--text);
+  border-bottom: 1px solid var(--border);
 }
 
 .hero__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   color: var(--text);
-  font-size: 18px;
-  font-weight: 750;
-  letter-spacing: -0.04em;
-}
-
-.hero__brand span {
-  color: var(--accent);
+  font-size: 13px;
+  font-weight: 720;
+  letter-spacing: -0.01em;
 }
 
 .hero__brand:hover {
   text-decoration: none;
 }
 
-.hero__content {
-  max-width: 700px;
+.hero__mark {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
 }
 
-.hero__portrait {
+.hero__mark rect {
+  fill: var(--surface-solid);
+  stroke: var(--border-strong);
+}
+
+.hero__mark circle:not(.hero__mark-dot) {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+}
+
+.hero__mark path {
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.25;
+}
+
+.hero__mark .hero__mark-dot {
+  fill: var(--accent-2);
+}
+
+.hero__nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(16px, 2.4vw, 30px);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.hero__nav-links > a {
+  color: var(--muted);
+}
+
+.hero__nav-links > a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.hero__nav-links .hero__nav-ulna {
+  padding: 9px 12px;
+  border: 1px solid rgba(124, 226, 201, 0.28);
+  border-radius: 999px;
+  color: var(--accent-strong);
+}
+
+.hero__stage {
   position: relative;
-  margin: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 350px);
+  min-height: 690px;
+  gap: clamp(54px, 8vw, 112px);
+  align-items: center;
+  padding: clamp(72px, 9vw, 112px) 0 clamp(82px, 10vw, 124px);
 }
 
-.hero__portrait::before {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  border: 1px solid rgba(121, 210, 192, 0.2);
-  border-radius: calc(var(--radius-lg) + 6px);
-  pointer-events: none;
+.hero__content {
+  max-width: 760px;
+  animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero__portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+.hero__eyebrow {
+  margin: 0 0 var(--space-5);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
 }
 
 .hero__title {
-  margin-top: var(--space-4);
-  font-size: clamp(44px, 7vw, 76px);
-  font-weight: 720;
-  line-height: 0.98;
+  max-width: 10ch;
+  font-size: clamp(54px, 7vw, 88px);
+  font-weight: 760;
+  line-height: 0.92;
+  letter-spacing: -0.065em;
 }
 
-.hero__subtitle {
-  margin-top: var(--space-3);
+.hero__statement {
+  margin: var(--space-5) 0 0;
   color: var(--text-soft);
-  font-size: clamp(18px, 2vw, 22px);
-  font-weight: 520;
+  font-size: clamp(25px, 3.4vw, 40px);
+  font-weight: 480;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.hero__statement span {
+  color: var(--muted);
 }
 
 .hero__blurb {
-  max-width: 62ch;
-  margin-top: var(--space-5);
-  font-size: clamp(17px, 2vw, 20px);
+  max-width: 64ch;
+  margin: var(--space-6) 0 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.55vw, 18px);
+  line-height: 1.75;
 }
 
 .hero__cta {
@@ -192,73 +280,305 @@ export default { name: "Header" };
 .hero__areas {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-top: var(--space-6);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.04em;
+  gap: 12px 26px;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  color: var(--text-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  list-style: none;
   text-transform: uppercase;
 }
 
-.hero__areas span {
-  display: inline-flex;
+.hero__areas li {
+  display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 9px;
 }
 
-.hero__areas span::before {
+.hero__areas li::before {
   content: "";
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background: var(--accent-2);
+  box-shadow: 0 0 0 4px rgba(226, 179, 102, 0.08);
 }
 
-@media (max-width: 600px) {
-  .hero {
-    padding-top: var(--space-5);
+.hero__visual {
+  position: relative;
+  animation: hero-rise 820ms 90ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero__portrait {
+  position: relative;
+  margin: 0;
+}
+
+.hero__portrait-frame {
+  position: relative;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 180px 180px 24px 24px;
+  background: linear-gradient(180deg, rgba(124, 226, 201, 0.12), rgba(8, 13, 18, 0.7));
+  box-shadow: var(--shadow);
+}
+
+.hero__portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 172px 172px 17px 17px;
+  pointer-events: none;
+}
+
+.hero__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 170px 170px 16px 16px;
+  filter: saturate(0.82) contrast(1.04);
+}
+
+.hero__portrait figcaption {
+  display: grid;
+  gap: 2px;
+  padding: 14px 12px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.hero__portrait figcaption span {
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero__portrait figcaption strong {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.hero__now {
+  position: absolute;
+  right: -34px;
+  bottom: 52px;
+  display: grid;
+  min-width: 240px;
+  gap: 3px;
+  padding: 18px 48px 18px 20px;
+  border: 1px solid rgba(124, 226, 201, 0.28);
+  border-radius: var(--radius-md);
+  background: rgba(8, 13, 18, 0.92);
+  box-shadow: var(--shadow-soft);
+  color: var(--muted);
+  backdrop-filter: blur(18px);
+}
+
+.hero__now:hover {
+  border-color: rgba(124, 226, 201, 0.56);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.hero__now-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.hero__now strong {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+
+.hero__now > span:not(.hero__now-label, .hero__now-arrow) {
+  font-size: 10px;
+}
+
+.hero__now-arrow {
+  position: absolute;
+  top: 18px;
+  right: 19px;
+  color: var(--accent-2);
+  font-size: 18px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(124, 226, 201, 0.1);
+}
+
+.hero__rail {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(7, 11, 16, 0.48);
+}
+
+.hero__rail-inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hero__rail span {
+  padding: 15px clamp(10px, 2vw, 22px);
+  border-left: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hero__rail span:last-child {
+  border-right: 1px solid var(--border);
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__stage {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    min-height: 620px;
+    gap: 44px;
+  }
+
+  .hero__now {
+    right: -8px;
+    bottom: 34px;
+    min-width: 218px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero::before {
+    top: 170px;
+    height: 420px;
   }
 
   .hero__nav {
-    align-items: flex-start;
-    gap: var(--space-3);
-    padding-bottom: var(--space-4);
+    min-height: 68px;
+  }
+
+  .hero__brand > span {
+    display: none;
+  }
+
+  .hero__mark {
+    width: 32px;
+    height: 32px;
   }
 
   .hero__nav-links {
-    gap: 10px 16px;
+    gap: 13px;
+    font-size: 10px;
   }
 
-  .hero__card {
-    padding: 32px 24px;
+  .hero__nav-links .hero__nav-ulna {
+    padding: 7px 9px;
   }
 
-  .hero__layout {
+  .hero__stage {
     grid-template-columns: 1fr;
-    gap: 0;
+    min-height: 0;
+    gap: 48px;
+    padding: 48px 0 72px;
   }
 
-  .hero__portrait {
+  .hero__visual {
     grid-row: 1;
-    width: 104px;
-    margin: 0 0 var(--space-5);
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 14px;
+    align-items: end;
+    max-width: 430px;
+  }
+
+  .hero__portrait figcaption {
+    padding: 10px 4px 0;
+  }
+
+  .hero__now {
+    position: relative;
+    right: auto;
+    bottom: 24px;
+    min-width: 0;
+    padding: 16px 36px 16px 16px;
   }
 
   .hero__content {
     grid-row: 2;
   }
 
+  .hero__eyebrow {
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
   .hero__title {
-    font-size: clamp(40px, 13vw, 54px);
+    font-size: clamp(48px, 15vw, 66px);
+  }
+
+  .hero__statement {
+    font-size: clamp(25px, 8vw, 34px);
+  }
+
+  .hero__rail-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero__rail span:nth-child(3),
+  .hero__rail span:nth-child(4) {
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 430px) {
+  .hero__nav-links > a:nth-child(2) {
+    display: none;
+  }
+
+  .hero__visual {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+
+  .hero__now {
+    bottom: 16px;
+  }
+
+  .hero__now strong {
+    font-size: 19px;
   }
 
   .hero__cta .btn {
     flex: 1 1 150px;
-  }
-
-  .hero__areas {
-    gap: 10px 16px;
   }
 }
 </style>

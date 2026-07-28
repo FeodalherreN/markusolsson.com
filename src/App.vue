@@ -1,5 +1,7 @@
 <template>
   <div id="app" class="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <!-- Decorative background -->
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
@@ -7,7 +9,7 @@
 
     <Header />
 
-    <main class="page">
+    <main id="main-content" class="page">
       <Projects />
       <About />
       <Experience />
