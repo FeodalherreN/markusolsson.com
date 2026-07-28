@@ -1,8 +1,25 @@
 # Worklog
 
-Date: 2026-07-13
+## 2026-07-28 — Portfolio refresh
 
-## Ulna project
+- Reworked the visual system around a stronger editorial hero, retained the
+  portrait, and gave Ulna a more immersive featured-project presentation.
+- Replaced the original Ulna gallery with current, publish-ready world art and
+  gameplay captures from the official Ulna site.
+- Rebuilt the experience timeline with semantic project-owned markup and
+  improved scanning on desktop and mobile.
+- Tightened the hero, About, Experience, Skills, and footer copy without
+  changing roles, employers, dates, clients, or technology claims.
+- Updated every Ulna link to <https://playulna.com/>.
+- Added a new personal monogram favicon set and a new 1200×630 social preview.
+- Expanded structured data with `WebSite`, `Person`, and `VideoGame` entities;
+  refreshed the search/social copy, manifest, and sitemap date.
+- Kept the Vue 2 and Azure Static Web Apps pipeline unchanged; verified the
+  production build at 375 px, 768 px, and 1440 px with no horizontal overflow.
+
+## 2026-07-13 — Original portfolio pass
+
+### Ulna project
 
 - Added a first-class Selected Work section and linked it from the primary
   navigation and hero.
@@ -11,12 +28,13 @@ Date: 2026-07-13
   multiplayer server, Lua for content scripting, Python for deterministic
   generation and validation tooling, and Next.js on Vercel for the companion
   site.
-- Added a prominent link to <https://ulna-web.vercel.app/>.
+- Added a prominent link to the Ulna site, now available at
+  <https://playulna.com/>.
 - Selected recent 1280×800 Stonebrook Market and Ashen Seal gameplay captures
   from the read-only Ulna review output, copied them into this repository, and
   converted them to optimized WebP assets (approximately 240 KB and 168 KB).
 
-## Copy
+### Copy
 
 - Reworked the hero and About copy around full-stack delivery, solution
   architecture, technical leadership, enterprise .NET work, and systems
@@ -27,7 +45,7 @@ Date: 2026-07-13
   existing experience history and the Ulna stack.
 - Updated footer text and link labels to be more specific.
 
-## Presentation
+### Presentation
 
 - Rebuilt the header as a compact identity/navigation area and added an
   optimized 36 KB WebP portrait while retaining the typographic identity mark.
@@ -41,7 +59,7 @@ Date: 2026-07-13
 - Added reduced-motion handling and native dark color-scheme support.
 - Verified layouts at 375 px, 768 px, and 1440 px without horizontal overflow.
 
-## SEO and semantics
+### SEO and semantics
 
 - Added a complete title, description, canonical URL, Open Graph metadata,
   Twitter card metadata, and a real 1200×630 social preview image using an Ulna
@@ -58,7 +76,7 @@ Date: 2026-07-13
   Ulna description, and direct Ulna/GitHub links.
 - Documented the client-rendering tradeoff in `README.md`.
 
-## Validation
+### Validation
 
 - Used Node 16.20.2 and npm 8.19.4, matching `.nvmrc` and the deployment
   workflow.
@@ -72,8 +90,11 @@ Date: 2026-07-13
 - Left `.github/workflows/blank.yml` unchanged; it continues to install with
   `npm ci`, build with Node 16, and upload `dist/`.
 
-## Deferred recommendations
+### Deferred recommendations
 
+- The live Ulna site currently emits `https://ulna.gg` as its canonical and
+  Open Graph URL when served from `playulna.com`. Correct that setting in the
+  Ulna repository and redirect alternate hostnames to the preferred domain.
 - Full build-time prerendering was not added. A browser-backed prerender step
   would introduce a Chromium dependency and additional failure modes into the
   current Vue CLI 4 / Node 16 deployment pipeline. The static fallback covers
@@ -85,7 +106,7 @@ Date: 2026-07-13
   and the legacy transitive dependency tree. It was intentionally kept out of
   this presentation and content pass.
 
-## Pre-existing worktree state
+### Pre-existing worktree state
 
 - `package-lock.json` was already deleted in the local worktree when this work
   began. That user-owned deletion was preserved and was not included in these
