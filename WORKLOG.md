@@ -4,6 +4,9 @@
 
 - Reworked the visual system around a stronger editorial hero, retained the
   portrait, and gave Ulna a more immersive featured-project presentation.
+- Corrected the phone-sized hero hierarchy so the introduction comes first,
+  followed by a compact portrait and Ulna row; tightened mobile navigation and
+  vertical spacing without changing the desktop composition.
 - Replaced the original Ulna gallery with current, publish-ready world art and
   gameplay captures from the official Ulna site.
 - Rebuilt the experience timeline with semantic project-owned markup and

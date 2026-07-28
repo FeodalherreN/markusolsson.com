@@ -35,7 +35,7 @@
       <div class="hero__stage">
         <div class="hero__content">
           <p class="hero__eyebrow mono">
-            Full-stack engineering · Solution architecture · Malmö
+            Full-stack engineer · Solution architect · Malmö
           </p>
 
           <h1 class="hero__title">Markus Olsson</h1>
@@ -46,9 +46,8 @@
 
           <p class="hero__blurb">
             I design and ship .NET, web, and cloud systems across e-commerce,
-            payments, CMS, and public transport. Outside client work, I’m
-            building Ulna’s game engine and authoritative multiplayer server in
-            Rust.
+            payments, CMS, and public transport. I’m also building Ulna’s Rust
+            game engine and authoritative multiplayer server.
           </p>
 
           <div class="hero__cta">
@@ -479,12 +478,13 @@ export default { name: "Header" };
 
 @media (max-width: 700px) {
   .hero::before {
-    top: 170px;
-    height: 420px;
+    top: 128px;
+    width: 520px;
+    height: 390px;
   }
 
   .hero__nav {
-    min-height: 68px;
+    min-height: 64px;
   }
 
   .hero__brand > span {
@@ -497,8 +497,8 @@ export default { name: "Header" };
   }
 
   .hero__nav-links {
-    gap: 13px;
-    font-size: 10px;
+    gap: 10px;
+    font-size: 10.5px;
   }
 
   .hero__nav-links > a {
@@ -515,69 +515,90 @@ export default { name: "Header" };
   .hero__stage {
     grid-template-columns: 1fr;
     min-height: 0;
-    gap: 48px;
-    padding: 48px 0 72px;
+    gap: 30px;
+    padding: 38px 0 52px;
   }
 
   .hero__visual {
-    grid-row: 1;
     display: grid;
-    grid-template-columns: 148px minmax(0, 1fr);
-    gap: 14px;
-    align-items: end;
-    max-width: 430px;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    max-width: none;
+  }
+
+  .hero__portrait-frame {
+    padding: 5px;
+    border-radius: 120px 120px 18px 18px;
+  }
+
+  .hero__portrait-frame::after {
+    inset: 5px;
+    border-radius: 115px 115px 13px 13px;
+  }
+
+  .hero__portrait img {
+    border-radius: 114px 114px 12px 12px;
   }
 
   .hero__portrait figcaption {
-    padding: 10px 4px 0;
+    display: none;
   }
 
   .hero__now {
     position: relative;
     right: auto;
-    bottom: 24px;
+    bottom: auto;
     min-width: 0;
-    padding: 16px 36px 16px 16px;
-  }
-
-  .hero__content {
-    grid-row: 2;
+    min-height: 112px;
+    padding: 15px 36px 15px 16px;
   }
 
   .hero__eyebrow {
+    margin-bottom: 18px;
     font-size: 9px;
-    line-height: 1.6;
+    line-height: 1.5;
   }
 
   .hero__title {
-    font-size: clamp(48px, 15vw, 66px);
+    max-width: none;
+    font-size: clamp(50px, 14vw, 58px);
   }
 
   .hero__statement {
-    font-size: clamp(25px, 8vw, 34px);
+    margin-top: 20px;
+    font-size: clamp(24px, 7.4vw, 30px);
   }
 
-  .hero__rail-inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hero__blurb {
+    margin-top: 24px;
+    font-size: 15px;
+    line-height: 1.65;
   }
 
-  .hero__rail span:nth-child(3),
-  .hero__rail span:nth-child(4) {
-    border-top: 1px solid var(--border);
+  .hero__cta {
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .hero__areas,
+  .hero__rail {
+    display: none;
   }
 }
 
 @media (max-width: 430px) {
-  .hero__nav-links > a:nth-child(2) {
-    display: none;
+  .hero__nav-links {
+    gap: 9px;
   }
 
   .hero__visual {
-    grid-template-columns: 130px minmax(0, 1fr);
+    grid-template-columns: 104px minmax(0, 1fr);
   }
 
-  .hero__now {
-    bottom: 16px;
+  .hero__stage {
+    gap: 28px;
+    padding-top: 34px;
   }
 
   .hero__now strong {
@@ -586,6 +607,12 @@ export default { name: "Header" };
 
   .hero__cta .btn {
     flex: 1 1 150px;
+  }
+}
+
+@media (max-width: 350px) {
+  .hero__nav-links > a:nth-child(2) {
+    display: none;
   }
 }
 </style>
