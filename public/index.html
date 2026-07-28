@@ -12,16 +12,23 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <meta name="format-detection" content="telephone=no" />
 
-    <title>Markus Olsson — Full-Stack Engineer &amp; Solution Architect</title>
+    <title>Markus Olsson | Solution Architect &amp; Full-Stack Engineer</title>
     <meta
       name="description"
-      content="Markus Olsson is a full-stack engineer and solution architect building enterprise .NET, web and cloud systems, and Ulna, a Rust-based 2D MMORPG."
+      content="Markus Olsson is a solution architect and full-stack engineer with an enterprise .NET background, building cloud platforms and Ulna, a Rust-based MMORPG."
     />
     <meta name="author" content="Markus Olsson" />
-    <meta name="robots" content="index,follow" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="googlebot" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://markusolsson.com/" />
-    <meta name="theme-color" content="#080c11" />
+    <meta name="theme-color" content="#06090d" />
     <meta name="color-scheme" content="dark" />
+    <link
+      rel="preload"
+      href="<%= BASE_URL %>portrait.webp"
+      as="image"
+      type="image/webp"
+    />
 
     <link rel="icon" href="<%= BASE_URL %>favicon.ico" sizes="any" />
     <link rel="icon" href="<%= BASE_URL %>favicon.svg" type="image/svg+xml" />
@@ -32,18 +39,18 @@
       sizes="32x32"
     />
     <link rel="apple-touch-icon" href="<%= BASE_URL %>apple-touch-icon.png" />
-    <link rel="manifest" href="<%= BASE_URL %>site.webmanifest" />
+    <link rel="manifest" href="<%= BASE_URL %>manifest.json" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_SE" />
     <meta property="og:site_name" content="Markus Olsson" />
     <meta
       property="og:title"
-      content="Markus Olsson — Full-Stack Engineer &amp; Solution Architect"
+      content="Markus Olsson | Solution Architect &amp; Full-Stack Engineer"
     />
     <meta
       property="og:description"
-      content="Enterprise .NET, web and cloud systems—and Ulna, a Rust-based 2D isometric MMORPG."
+      content="Enterprise .NET and cloud architecture, backed by hands-on product engineering—and Ulna, a Rust-based 2D MMORPG."
     />
     <meta property="og:url" content="https://markusolsson.com/" />
     <meta property="og:image" content="https://markusolsson.com/og-image.jpg" />
@@ -56,22 +63,22 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Markus Olsson, full-stack engineer and solution architect, alongside an Ulna gameplay capture"
+      content="Markus Olsson, solution architect and full-stack engineer, with Ulna’s five-road world"
     />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Markus Olsson — Full-Stack Engineer &amp; Solution Architect"
+      content="Markus Olsson | Solution Architect &amp; Full-Stack Engineer"
     />
     <meta
       name="twitter:description"
-      content="Enterprise .NET, web and cloud systems—and Ulna, a Rust-based 2D isometric MMORPG."
+      content="Enterprise .NET and cloud architecture, backed by hands-on product engineering—and Ulna, a Rust-based 2D MMORPG."
     />
     <meta name="twitter:image" content="https://markusolsson.com/og-image.jpg" />
     <meta
       name="twitter:image:alt"
-      content="Markus Olsson, full-stack engineer and solution architect, alongside an Ulna gameplay capture"
+      content="Markus Olsson, solution architect and full-stack engineer, with Ulna’s five-road world"
     />
 
     <script type="application/ld+json">
@@ -79,21 +86,42 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://markusolsson.com/#website",
+            "url": "https://markusolsson.com/",
+            "name": "Markus Olsson",
+            "description": "Portfolio of solution architect and full-stack engineer Markus Olsson.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://markusolsson.com/#person" }
+          },
+          {
             "@type": "Person",
             "@id": "https://markusolsson.com/#person",
             "name": "Markus Olsson",
             "jobTitle": "Full-Stack Engineer and Solution Architect",
             "url": "https://markusolsson.com/",
             "image": "https://markusolsson.com/portrait.webp",
-            "sameAs": ["https://github.com/FeodalherreN"]
+            "sameAs": ["https://github.com/FeodalherreN"],
+            "knowsAbout": [
+              "Solution architecture",
+              ".NET",
+              "Azure",
+              "Kubernetes",
+              "Rust",
+              "Bevy ECS",
+              "Vue.js"
+            ]
           },
           {
-            "@type": "SoftwareApplication",
-            "@id": "https://markusolsson.com/#ulna",
+            "@type": "VideoGame",
+            "@id": "https://playulna.com/#game",
             "name": "Ulna",
             "alternateName": "Ulna — a 2D isometric MMORPG",
             "applicationCategory": "GameApplication",
-            "url": "https://ulna-web.vercel.app/",
+            "url": "https://playulna.com/",
+            "image": "https://markusolsson.com/ulna-five-roads.webp",
+            "genre": ["MMORPG", "Role-playing game"],
+            "gamePlatform": ["Windows", "macOS", "Linux"],
             "description": "A 2D isometric MMORPG in active development, with a game engine and authoritative multiplayer server written in Rust using Bevy ECS, Lua content scripting, and a Python content and asset pipeline.",
             "author": { "@id": "https://markusolsson.com/#person" }
           }
@@ -108,8 +136,8 @@
 
       body {
         margin: 0;
-        background: #080c11;
-        color: #f1f5f7;
+        background: #06090d;
+        color: #f4f7f6;
       }
 
       .seo-fallback {
@@ -121,7 +149,7 @@
       }
 
       .seo-fallback a {
-        color: #a5e7da;
+        color: #a6f0dd;
       }
     </style>
 
@@ -148,23 +176,23 @@
         <p>Software engineering · Malmö</p>
         <h1>Markus Olsson</h1>
         <p>
-          Full-stack engineer and solution architect with an enterprise .NET
-          background across e-commerce, payments, and CMS work for major Nordic
-          brands.
+          Solution architect and full-stack engineer with an enterprise .NET
+          background across e-commerce, payments, and CMS work for major
+          Nordic brands.
         </p>
 
-        <section aria-labelledby="fallback-ulna-title">
-          <h2>Selected work</h2>
+        <section aria-labelledby="fallback-work-title">
+          <h2 id="fallback-work-title">Selected work</h2>
           <h3 id="fallback-ulna-title">Ulna — a 2D isometric MMORPG</h3>
           <p>
-            Ulna is in active development: a dark pixel-art world with
-            story-driven, hand-authored regions. Its game engine and
-            authoritative multiplayer server are written in Rust with Bevy ECS,
-            with Lua content scripting, a Python content and asset pipeline,
-            and a Next.js companion site deployed on Vercel.
+            Ulna is in active development: a dark, story-driven pixel-art world
+            with hand-authored regions. Its game engine and authoritative
+            multiplayer server are written in Rust with Bevy ECS, with Lua
+            content scripting, a Python content and asset pipeline, and a
+            Next.js companion site deployed on Vercel.
           </p>
           <p>
-            <a href="https://ulna-web.vercel.app/">Visit the Ulna project site</a>
+            <a href="https://playulna.com/">Visit Ulna at playulna.com</a>
           </p>
         </section>
 

@@ -1,11 +1,11 @@
 {
-  "name": "Markus Olsson",
+  "name": "Markus Olsson — Solution Architect & Full-Stack Engineer",
   "short_name": "Markus Olsson",
-  "description": "Portfolio of full-stack engineer and solution architect Markus Olsson.",
+  "description": "Portfolio of solution architect and full-stack engineer Markus Olsson.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080c11",
-  "theme_color": "#080c11",
+  "background_color": "#06090d",
+  "theme_color": "#06090d",
   "icons": [
     {
       "src": "/icon-192.png",
