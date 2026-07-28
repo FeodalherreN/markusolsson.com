@@ -18,11 +18,11 @@
             I work from interface to infrastructure—and stay accountable for
             what happens between them.
           </p>
-          <div class="about__roles mono" aria-label="Professional scope">
-            <span>Hands-on development</span>
-            <span>Solution architecture</span>
-            <span>Technical leadership</span>
-          </div>
+          <ul class="about__roles mono" aria-label="Professional scope">
+            <li>Hands-on development</li>
+            <li>Solution architecture</li>
+            <li>Technical leadership</li>
+          </ul>
         </div>
 
         <div class="about__copy">
@@ -48,12 +48,12 @@
             learning new things.
           </p>
 
-          <div class="about__chips" aria-label="Highlights">
-            <span class="badge">Solution architecture</span>
-            <span class="badge">Full-stack delivery</span>
-            <span class="badge">Technical leadership</span>
-            <span class="badge">Systems development</span>
-          </div>
+          <ul class="about__chips" aria-label="Highlights">
+            <li class="badge">Solution architecture</li>
+            <li class="badge">Full-stack delivery</li>
+            <li class="badge">Technical leadership</li>
+            <li class="badge">Systems development</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -116,19 +116,22 @@ export default { name: "About" };
   z-index: 1;
   display: grid;
   gap: 8px;
+  margin: 0;
+  padding: 0;
   color: var(--muted);
   font-size: 9px;
   letter-spacing: 0.08em;
+  list-style: none;
   text-transform: uppercase;
 }
 
-.about__roles span {
+.about__roles li {
   display: flex;
   align-items: center;
   gap: 9px;
 }
 
-.about__roles span::before {
+.about__roles li::before {
   content: "";
   width: 18px;
   height: 1px;
@@ -163,7 +166,9 @@ export default { name: "About" };
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-top: var(--space-6);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 @media (max-width: 780px) {

@@ -121,14 +121,14 @@
           </figure>
         </div>
 
-        <div class="project__stack" aria-label="Ulna technology stack">
-          <span>Rust</span>
-          <span>Bevy ECS</span>
-          <span>Lua</span>
-          <span>Python</span>
-          <span>Next.js</span>
-          <span>Vercel</span>
-        </div>
+        <ul class="project__stack" aria-label="Ulna technology stack">
+          <li>Rust</li>
+          <li>Bevy ECS</li>
+          <li>Lua</li>
+          <li>Python</li>
+          <li>Next.js</li>
+          <li>Vercel</li>
+        </ul>
       </article>
     </div>
   </section>
@@ -399,11 +399,14 @@ export default { name: "Projects" };
 .project__stack {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
   border-top: 1px solid var(--border);
   background: rgba(6, 10, 14, 0.42);
+  list-style: none;
 }
 
-.project__stack span {
+.project__stack li {
   padding: 15px 10px;
   border-right: 1px solid var(--border);
   color: var(--muted);
@@ -415,7 +418,7 @@ export default { name: "Projects" };
   text-transform: uppercase;
 }
 
-.project__stack span:last-child {
+.project__stack li:last-child {
   border-right: 0;
 }
 
@@ -442,11 +445,11 @@ export default { name: "Projects" };
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .project__stack span:nth-child(3) {
+  .project__stack li:nth-child(3) {
     border-right: 0;
   }
 
-  .project__stack span:nth-child(n + 4) {
+  .project__stack li:nth-child(n + 4) {
     border-top: 1px solid var(--border);
   }
 }

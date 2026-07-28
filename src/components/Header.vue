@@ -501,6 +501,13 @@ export default { name: "Header" };
     font-size: 10px;
   }
 
+  .hero__nav-links > a {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    padding: 4px 0;
+  }
+
   .hero__nav-links .hero__nav-ulna {
     padding: 7px 9px;
   }
