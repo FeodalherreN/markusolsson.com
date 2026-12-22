@@ -4,10 +4,10 @@
       <header class="section-heading">
         <p class="section-heading__index mono">01 / Selected work</p>
         <div class="section-heading__copy">
-          <h2 id="work-title">A world, built as a system.</h2>
+          <h2 id="work-title">Building Ulna in Rust.</h2>
           <p>
-            Ulna brings together engine work, multiplayer architecture,
-            scripting, content tooling, and a public web product.
+            Ulna is an old-school pixel MMORPG. I’m building the engine,
+            multiplayer server, and tools that bring its world to life.
           </p>
         </div>
       </header>
@@ -18,23 +18,18 @@
           href="https://playulna.com/"
           target="_blank"
           rel="noopener"
-          aria-label="Explore Ulna at playulna.com"
         >
-          <img
-            src="/ulna-five-roads.webp"
-            width="1600"
-            height="900"
-            loading="lazy"
-            alt="Five Ulna vocations crossing Stonebrook’s rain gate toward five roads"
+          <UlnaLandscape
+            class="project__landscape"
+            alt="Pixel art of a traveler beside a blue lantern, looking across the river at Stonebrook at dusk"
           />
-          <span class="project__hero-shade" aria-hidden="true"></span>
-          <span class="project__wordmark" aria-hidden="true">ULNA</span>
+          <span class="project__brand" aria-hidden="true">
+            <img src="/ulna.svg" width="660" height="210" alt="" />
+            <span>The Bone of the World</span>
+          </span>
           <span class="project__hero-caption">
-            <span class="mono">World direction · Five roads, one realm</span>
-            <strong>
-              Explore playulna.com
-              <span aria-hidden="true">↗</span>
-            </strong>
+            <span class="mono">Stonebrook at dusk</span>
+            <strong>Explore playulna.com <span aria-hidden="true">↗</span></strong>
           </span>
         </a>
 
@@ -43,20 +38,19 @@
             <p class="project__eyebrow mono">
               Flagship project · Active development
             </p>
-            <h3>Ulna — a 2D isometric MMORPG</h3>
+            <h3>From Stonebrook to Salt Watch</h3>
             <p>
-              A dark, story-driven pixel-art world with hand-authored regions
-              and an authoritative multiplayer architecture. The engine,
-              server, content runtime, tooling, and companion site are designed
-              as one system.
+              Players choose one of five vocations and set out from Stonebrook’s
+              docks. On the road to Salt Watch, an Ashcaller can call down fire
+              while a Veilbinder keeps the party alive.
             </p>
             <a
               class="project__link"
-              href="https://playulna.com/"
+              href="https://playulna.com/world"
               target="_blank"
               rel="noopener"
             >
-              Visit the Ulna site at playulna.com
+              Explore the world map
               <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -65,13 +59,13 @@
             <div>
               <dt class="mono">01 / Engine &amp; server</dt>
               <dd>
-                Rust with Bevy ECS, including the authoritative multiplayer
-                server.
+                The client and authoritative server share game systems
+                written in Rust with Bevy ECS.
               </dd>
             </div>
             <div>
               <dt class="mono">02 / Content runtime</dt>
-              <dd>Lua scripting for content authoring and modding.</dd>
+              <dd>Lua scripts request actions. Rust validates each change to the world.</dd>
             </div>
             <div>
               <dt class="mono">03 / Asset pipeline</dt>
@@ -82,43 +76,52 @@
             </div>
             <div>
               <dt class="mono">04 / Companion site</dt>
-              <dd>Next.js, deployed on Vercel at playulna.com.</dd>
+              <dd>An interactive atlas, bestiary, and spellbook built with Next.js on Vercel.</dd>
             </div>
           </dl>
         </div>
 
         <div class="project__evidence">
-          <figure class="project__capture project__capture--wide">
+          <a
+            class="project__capture"
+            href="https://playulna.com/watch#film-crossroads"
+            target="_blank"
+            rel="noopener"
+          >
             <div class="project__image-frame">
               <img
-                src="../assets/ulna/ashen-gate.webp"
+                src="../assets/ulna/crossroads.webp"
                 width="1280"
-                height="800"
+                height="720"
                 loading="lazy"
-                alt="Ulna gameplay at the Ashen Catacomb return gate, with the multiplayer game interface visible"
+                alt="An Ashcaller and a Veilbinder fighting a Sand Djinn on a stone road"
               />
             </div>
-            <figcaption>
-              <span class="mono">Live game capture</span>
-              <strong>Authoritative world state, game UI, and content runtime</strong>
-            </figcaption>
-          </figure>
-
-          <figure class="project__capture">
+            <div class="project__caption">
+              <strong>The crossroads</strong>
+              <span class="mono">Watch gameplay · 0:22 <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a
+            class="project__capture"
+            href="https://playulna.com/watch#film-stonebrook"
+            target="_blank"
+            rel="noopener"
+          >
             <div class="project__image-frame">
               <img
-                src="../assets/ulna/near-rift-depths.webp"
-                width="980"
+                src="../assets/ulna/stonebrook.webp"
+                width="960"
                 height="600"
                 loading="lazy"
-                alt="Ulna player exploring by torchlight in the Ashen Seal Near Rift"
+                alt="An Ironbound meeting the City Watch by a riverboat at the Stonebrook docks"
               />
             </div>
-            <figcaption>
-              <span class="mono">World capture</span>
-              <strong>Hand-authored region design in the Near Rift</strong>
-            </figcaption>
-          </figure>
+            <div class="project__caption">
+              <strong>Stonebrook</strong>
+              <span class="mono">Watch gameplay · 0:26 <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
         </div>
 
         <ul class="project__stack" aria-label="Ulna technology stack">
@@ -135,7 +138,9 @@
 </template>
 
 <script>
-export default { name: "Projects" };
+import UlnaLandscape from "./UlnaLandscape.vue";
+
+export default { name: "Projects", components: { UlnaLandscape } };
 </script>
 
 <style lang="scss" scoped>
@@ -164,76 +169,101 @@ export default { name: "Projects" };
 
 .project__hero {
   position: relative;
-  display: block;
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  aspect-ratio: 16 / 7.4;
+  aspect-ratio: 9 / 4;
   border-bottom: 1px solid var(--border);
-  background: #06090d;
+  background: var(--bg);
   color: var(--text);
 }
 
-.project__hero img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 44%;
-  filter: saturate(0.72) contrast(1.08) brightness(0.82);
-  transition: filter 700ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+.project__hero::before,
+.project__landscape {
+  position: absolute;
+  inset: 0;
 }
 
-.project__hero:hover {
+.project__hero::before {
+  content: "";
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 29% 35% at center, #050b1b8c, transparent),
+    linear-gradient(0deg, #030810e6, transparent 25%);
+}
+
+.project__landscape {
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project__hero:hover,
+.project__capture:hover {
   text-decoration: none;
 }
 
-.project__hero:hover img {
-  filter: saturate(0.9) contrast(1.06) brightness(0.92);
+.project__hero:hover .project__landscape {
   transform: scale(1.018);
 }
 
-.project__hero-shade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(5, 9, 13, 0.6), transparent 44%),
-    linear-gradient(0deg, rgba(5, 9, 13, 0.86), transparent 52%);
+.project__hero:focus-visible {
+  outline-offset: -5px;
 }
 
-.project__wordmark {
-  position: absolute;
-  left: clamp(22px, 4vw, 52px);
-  bottom: clamp(62px, 8vw, 92px);
-  color: rgba(246, 248, 247, 0.96);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(54px, 10vw, 118px);
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  line-height: 0.8;
-  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.7);
+.project__brand {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(4px, 0.9vw, 11px);
+  width: 35%;
+  filter: drop-shadow(0 3px 8px #030816);
 }
 
-.project__wordmark::after {
-  content: "";
+.project__brand img {
   display: block;
-  width: 42%;
+  width: 100%;
+  height: auto;
+}
+
+.project__brand span {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  color: #ffe4ab;
+  font-family: Georgia, serif;
+  font-size: clamp(9px, 1.15vw, 15px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 5px #050b1b;
+}
+
+.project__brand span::before,
+.project__brand span::after {
+  content: "";
+  flex: 1;
   height: 1px;
-  margin: 16px 0 0 3px;
-  background: linear-gradient(90deg, var(--accent), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent-2));
+}
+
+.project__brand span::after {
+  transform: rotate(180deg);
 }
 
 .project__hero-caption {
   position: absolute;
-  right: clamp(22px, 4vw, 52px);
-  bottom: clamp(24px, 3.5vw, 42px);
-  display: grid;
-  gap: 6px;
+  inset: auto clamp(16px, 3vw, 36px) clamp(14px, 2.4vw, 28px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   color: var(--text);
-  text-align: right;
+  text-shadow: 0 1px 6px var(--bg);
 }
 
 .project__hero-caption > span {
-  color: rgba(238, 244, 243, 0.68);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -329,71 +359,47 @@ export default { name: "Projects" };
 
 .project__evidence {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+  grid-template-columns: minmax(0, 10fr) minmax(0, 9fr);
   gap: var(--space-4);
   padding: 0 clamp(18px, 3vw, 36px) clamp(18px, 3vw, 36px);
 }
 
-.project__capture {
-  display: flex;
-  min-width: 0;
-  margin: 0;
-  flex-direction: column;
-}
-
 .project__image-frame {
-  position: relative;
-  flex: 1 1 auto;
   overflow: hidden;
-  min-height: 300px;
-  border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: #06090d;
-}
-
-.project__image-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.025);
-  pointer-events: none;
+  background: var(--bg);
 }
 
 .project__capture img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.82) contrast(1.05);
-  transition: filter 500ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  height: auto;
+  transition: transform 500ms ease;
 }
 
 .project__capture:hover img {
-  filter: saturate(1) contrast(1.04);
   transform: scale(1.015);
 }
 
-.project__capture--wide img {
-  object-position: center;
-}
-
-.project__capture figcaption {
-  display: grid;
-  gap: 3px;
+.project__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 12px;
   padding: 12px 3px 0;
+  color: var(--text-soft);
 }
 
-.project__capture figcaption span {
+.project__caption strong {
+  font-size: 14px;
+}
+
+.project__caption .mono {
   color: var(--accent);
-  font-size: 8px;
-  letter-spacing: 0.1em;
+  font-size: 10px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.project__capture figcaption strong {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 560;
 }
 
 .project__stack {
@@ -436,11 +442,6 @@ export default { name: "Projects" };
     grid-template-columns: 1fr;
   }
 
-  .project__image-frame {
-    min-height: 0;
-    aspect-ratio: 8 / 5;
-  }
-
   .project__stack {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -459,26 +460,25 @@ export default { name: "Projects" };
     border-radius: var(--radius-lg);
   }
 
-  .project__hero {
-    aspect-ratio: 4 / 3;
+  .project__brand {
+    width: 50%;
   }
 
-  .project__hero img {
-    object-position: 53% center;
-  }
-
-  .project__wordmark {
-    bottom: 76px;
-    font-size: clamp(42px, 16vw, 64px);
+  .project__brand span {
+    font-size: clamp(7px, 2.2vw, 10px);
+    letter-spacing: 0.11em;
   }
 
   .project__hero-caption {
-    right: 20px;
-    bottom: 19px;
+    justify-content: flex-end;
   }
 
   .project__hero-caption > span {
     display: none;
+  }
+
+  .project__hero-caption strong {
+    font-size: 11px;
   }
 
   .project__body {
@@ -494,9 +494,8 @@ export default { name: "Projects" };
     padding: 0 12px 16px;
   }
 
-  .project__capture figcaption {
-    padding-right: 8px;
-    padding-left: 8px;
+  .project__caption {
+    padding: 10px 4px 0;
   }
 }
 </style>

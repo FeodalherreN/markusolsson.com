@@ -27,7 +27,7 @@
             target="_blank"
             rel="noopener"
           >
-            Play Ulna <span aria-hidden="true">↗</span>
+            Explore Ulna <span aria-hidden="true">↗</span>
           </a>
         </div>
       </nav>
@@ -46,8 +46,8 @@
 
           <p class="hero__blurb">
             I design and ship .NET, web, and cloud systems across e-commerce,
-            payments, CMS, and public transport. I’m also building Ulna’s Rust
-            game engine and authoritative multiplayer server.
+            payments, CMS, and public transport. I’m also building Ulna, a
+            pixel-art MMORPG with a game engine and multiplayer server written in Rust.
           </p>
 
           <div class="hero__cta">
@@ -88,14 +88,14 @@
             href="https://playulna.com/"
             target="_blank"
             rel="noopener"
-            aria-label="Visit Ulna at playulna.com"
           >
+            <UlnaLandscape class="hero__now-art" />
             <span class="hero__now-label">
               <span class="status-dot" aria-hidden="true"></span>
               Now building
             </span>
             <strong>Ulna</strong>
-            <span>Rust · Bevy ECS · Lua · Python</span>
+            <span>Pixel MMORPG · Rust</span>
             <span class="hero__now-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -114,7 +114,9 @@
 </template>
 
 <script>
-export default { name: "Header" };
+import UlnaLandscape from "./UlnaLandscape.vue";
+
+export default { name: "Header", components: { UlnaLandscape } };
 </script>
 
 <style lang="scss" scoped>
@@ -365,9 +367,11 @@ export default { name: "Header" };
 
 .hero__now {
   position: absolute;
-  right: -34px;
+  right: -8px;
   bottom: 52px;
   display: grid;
+  isolation: isolate;
+  overflow: hidden;
   min-width: 240px;
   gap: 3px;
   padding: 18px 48px 18px 20px;
@@ -376,7 +380,20 @@ export default { name: "Header" };
   background: rgba(8, 13, 18, 0.92);
   box-shadow: var(--shadow-soft);
   color: var(--muted);
-  backdrop-filter: blur(18px);
+}
+
+.hero__now-art,
+.hero__now::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.hero__now::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #080d12fa, #080d12ca 48%, #080d121a),
+    linear-gradient(0deg, #080d1299, transparent 70%);
 }
 
 .hero__now:hover {
@@ -405,6 +422,7 @@ export default { name: "Header" };
 }
 
 .hero__now > span:not(.hero__now-label, .hero__now-arrow) {
+  color: var(--text-soft);
   font-size: 10px;
 }
 
@@ -412,7 +430,8 @@ export default { name: "Header" };
   position: absolute;
   top: 18px;
   right: 19px;
-  color: var(--accent-2);
+  color: var(--text);
+  text-shadow: 0 1px 5px var(--bg);
   font-size: 18px;
 }
 
@@ -462,6 +481,12 @@ export default { name: "Header" };
   }
 }
 
+@media (min-width: 1280px) {
+  .hero__now {
+    right: -34px;
+  }
+}
+
 @media (max-width: 900px) {
   .hero__stage {
     grid-template-columns: minmax(0, 1fr) 250px;
@@ -470,7 +495,6 @@ export default { name: "Header" };
   }
 
   .hero__now {
-    right: -8px;
     bottom: 34px;
     min-width: 218px;
   }

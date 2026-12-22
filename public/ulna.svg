@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 220 70" width="660" height="210" shape-rendering="crispEdges">
+  <title>Ulna</title>
+  <defs>
+    <!-- Four cut-metal capitals, drawn on a common pixel grid. -->
+    <path id="letters" fill-rule="evenodd" d="
+      M4 4H30V6H27V8H25V11H24V44H25V48H27V51H30V53H34V54H38V53H41V51H43V48H45V43H46V12H45V9H43V7H40V5H59V7H56V9H55V12H54V43H53V48H51V52H48V55H45V57H41V59H35V61H28V60H23V58H19V56H16V53H14V50H12V46H11V10H10V8H8V6H4Z
+      M64 5H91V7H87V9H85V12H84V51H95V50H100V48H103V46H105V42H107V39H109V44H108V50H107V56H106V58H64V56H67V54H70V51H71V12H70V9H68V7H64Z
+      M111 5H130L156 40V12H155V9H153V7H149V5H171V7H168V9H165V12H164V61H161L126 16V51H127V54H130V56H133V58H111V56H114V54H117V51H118V12H117V10H115V8H111Z
+      M168 56H171V54H173L192 4H194L213 54H215V56H218V58H193V56H196V54H198V52L195 43H181L178 52V54H180V56H183V58H168Z
+      M183 37H193L188 22Z"/>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#fffadf"/><stop offset=".18" stop-color="#ffedaa"/>
+      <stop offset=".42" stop-color="#ffda80"/><stop offset=".48" stop-color="#ffcf73"/>
+      <stop offset=".5" stop-color="#eaa147"/><stop offset=".72" stop-color="#c47834"/>
+      <stop offset=".93" stop-color="#f6bb5e"/><stop offset="1" stop-color="#ffdc88"/>
+    </linearGradient>
+    <linearGradient id="shine" x2="0" y2="1">
+      <stop stop-color="#fffcef"/><stop offset=".52" stop-color="#ffe390"/>
+      <stop offset="1" stop-color="#ffc16a"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round">
+    <use xlink:href="#letters" y="4" stroke="#070815" stroke-width="5"/>
+    <use xlink:href="#letters" stroke="#070815" stroke-width="5"/>
+    <use xlink:href="#letters" y="3" stroke="#834021" stroke-width="2"/>
+    <use xlink:href="#letters" y="2" stroke="#f8ae52" stroke-width="2"/>
+    <use xlink:href="#letters" y="1" stroke="#69371d" stroke-width="2"/>
+    <use xlink:href="#letters" fill="url(#face)"/>
+  </g>
+  <path fill="#8a461f" opacity=".8" d="M22 10H24V44H25V48H27V51H30V53H34V54H28V53H25V51H23V47H22Z M52 11H54V43H53V48H51V52H48V54H46V51H49V47H51V43H52Z M82 11H84V51H95V50H100V48H103V50H101V52H83L82 53Z M124 13L126 16V51H124Z M129 6L156 42V45L126 6Z M162 11H164V61L162 58Z M193 7L211 54H209L192 10Z M181 42H195V43H181Z"/>
+  <path fill="url(#shine)" d="M4 4H30V6H4Z M11 9H13V45H12V46H11Z M46 11H47V44H46Z M40 5H59V7H40Z M64 5H91V7H64Z M71 11H73V53L71 55Z M104 56H68V55H104Z M111 5H130V7H111Z M118 11H120V52H118Z M126 16L161 61H163L126 13Z M149 5H171V7H149Z M156 11H157V40H156Z M192 5L173 54H175L193 6Z M183 37H193V39H182Z M195 44L198 52H200L197 44Z"/>
+  <path fill="#fffbe0" d="M13 21H14V24H13Z M15 8H19V9H15Z M73 30H77V31H73Z M87 54H91V55H87Z M148 5H151V7H148Z M163 7H164V9H163Z M199 29H202V30H199Z"/>
+</svg>

@@ -32,7 +32,7 @@
             target="_blank"
             rel="noopener"
           >
-            Play Ulna <span aria-hidden="true">↗</span>
+            Explore Ulna <span aria-hidden="true">↗</span>
           </a>
           <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
         </nav>

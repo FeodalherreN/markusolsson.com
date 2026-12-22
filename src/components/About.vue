@@ -41,9 +41,9 @@
           </p>
 
           <p>
-            <a href="#work">Ulna</a> extends the same approach into systems
-            programming: engine, server, Lua content runtime, Python tooling,
-            and companion web product designed together. Away from the
+            For <a href="#work">Ulna</a>, I write the game engine and server
+            in Rust, use Lua for modding, and build tools that check the game
+            data before it reaches players. Away from the
             keyboard, I make time for the gym, after-work gatherings, and
             learning new things.
           </p>

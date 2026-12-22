@@ -1,5 +1,15 @@
 # Worklog
 
+## 2026-12-22 — Ulna on the portfolio
+
+- Replaced the five-road illustration with the Stonebrook scene and wordmark
+  from the Ulna website (ulna-web commit `e0d5461`). The portrait card and
+  project banner share one responsive image.
+- Linked two gameplay stills to their matching clips and added a link to the
+  world atlas. Updated the project description and 1200×630 sharing image.
+- Checked the production build in Chromium and WebKit from 320 to 1440 px
+  and played both clips from the portfolio links.
+
 ## 2026-07-28 — Portfolio refresh
 
 - Reworked the visual system around a stronger editorial hero, retained the
