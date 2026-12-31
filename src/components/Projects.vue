@@ -38,11 +38,11 @@
             <p class="project__eyebrow mono">
               Flagship project · Active development
             </p>
-            <h3>From Stonebrook to Salt Watch</h3>
+            <h3>Five ways to fight</h3>
             <p>
-              Players choose one of five vocations and set out from Stonebrook’s
-              docks. On the road to Salt Watch, an Ashcaller can call down fire
-              while a Veilbinder keeps the party alive.
+              Ulna has five vocations. I designed their abilities to work
+              together. A Gloamknife can poison a scarab with Venom Cut.
+              An Ashcaller can then ignite the venom with Cinderwake.
             </p>
             <a
               class="project__link"
@@ -81,48 +81,56 @@
           </dl>
         </div>
 
-        <div class="project__evidence">
-          <a
+        <div class="project__evidence" role="group" aria-label="Ulna screenshots">
+          <button
+            v-for="(shot, index) in screenshots"
+            :key="shot.src"
+            type="button"
             class="project__capture"
-            href="https://playulna.com/watch#film-crossroads"
-            target="_blank"
-            rel="noopener"
+            aria-haspopup="dialog"
+            :aria-label="'Enlarge ' + shot.title"
+            @click="openScreenshot(index, $event)"
           >
-            <div class="project__image-frame">
+            <span class="project__image-frame">
               <img
-                src="../assets/ulna/crossroads.webp"
-                width="1280"
-                height="720"
+                :src="shot.src"
+                :width="shot.width"
+                :height="shot.height"
+                :alt="shot.alt"
                 loading="lazy"
-                alt="An Ashcaller and a Veilbinder fighting a Sand Djinn on a stone road"
               />
-            </div>
-            <div class="project__caption">
-              <strong>The crossroads</strong>
-              <span class="mono">Watch gameplay · 0:22 <span aria-hidden="true">↗</span></span>
-            </div>
-          </a>
-          <a
-            class="project__capture"
-            href="https://playulna.com/watch#film-stonebrook"
-            target="_blank"
-            rel="noopener"
-          >
-            <div class="project__image-frame">
-              <img
-                src="../assets/ulna/stonebrook.webp"
-                width="960"
-                height="600"
-                loading="lazy"
-                alt="An Ironbound meeting the City Watch by a riverboat at the Stonebrook docks"
-              />
-            </div>
-            <div class="project__caption">
-              <strong>Stonebrook</strong>
-              <span class="mono">Watch gameplay · 0:26 <span aria-hidden="true">↗</span></span>
-            </div>
-          </a>
+            </span>
+            <span class="project__caption">
+              <strong>{{ shot.title }}</strong>
+              <span class="mono">
+                Enlarge
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4" />
+                </svg>
+              </span>
+            </span>
+          </button>
         </div>
+
+        <dialog
+          ref="viewer"
+          class="project-viewer"
+          aria-label="Ulna screenshots"
+          @click.self="$refs.viewer.close()"
+          @keydown.left.prevent="step(-1)"
+          @keydown.right.prevent="step(1)"
+          @close="current = null"
+        >
+          <div v-if="current !== null">
+            <img :src="selected.src" :alt="selected.alt" :width="selected.width" :height="selected.height" />
+            <div class="project-viewer__bar">
+              <strong aria-live="polite">{{ selected.title }}</strong>
+              <button type="button" aria-label="Previous screenshot" @click="step(-1)">←</button>
+              <button type="button" aria-label="Next screenshot" @click="step(1)">→</button>
+              <button type="button" autofocus aria-label="Close screenshots" @click="$refs.viewer.close()">×</button>
+            </div>
+          </div>
+        </dialog>
 
         <ul class="project__stack" aria-label="Ulna technology stack">
           <li>Rust</li>
@@ -139,8 +147,54 @@
 
 <script>
 import UlnaLandscape from "./UlnaLandscape.vue";
+import venom from "../assets/ulna/venom.webp";
+import rime from "../assets/ulna/rime.webp";
 
-export default { name: "Projects", components: { UlnaLandscape } };
+export default {
+  name: "Projects",
+  components: { UlnaLandscape },
+  data() {
+    return {
+      current: null,
+      screenshots: [
+        {
+          src: venom,
+          title: "Cinderwake in the dunes",
+          alt: "An Ashcaller and a Gloamknife surround two scarabs as fire erupts across the sand.",
+          width: 1280,
+          height: 800,
+        },
+        {
+          src: rime,
+          title: "Urr the Hollow Voice",
+          alt: "Ice bursts beneath an Ironbound facing Urr between the glowing pillars of a crystal cavern.",
+          width: 1040,
+          height: 650,
+        },
+      ],
+    };
+  },
+  computed: {
+    selected() {
+      return this.screenshots[this.current];
+    },
+  },
+  methods: {
+    openScreenshot(index, event) {
+      if (!this.$refs.viewer.showModal) {
+        window.location.assign(this.screenshots[index].src);
+        return;
+      }
+      event.currentTarget.focus({ preventScroll: true });
+      this.current = index;
+      this.$nextTick(() => this.$refs.viewer.showModal());
+    },
+    step(direction) {
+      const count = this.screenshots.length;
+      this.current = (this.current + direction + count) % count;
+    },
+  },
+};
 </script>
 
 <style lang="scss" scoped>
@@ -196,8 +250,7 @@ export default { name: "Projects", components: { UlnaLandscape } };
   transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.project__hero:hover,
-.project__capture:hover {
+.project__hero:hover {
   text-decoration: none;
 }
 
@@ -359,12 +412,24 @@ export default { name: "Projects", components: { UlnaLandscape } };
 
 .project__evidence {
   display: grid;
-  grid-template-columns: minmax(0, 10fr) minmax(0, 9fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   padding: 0 clamp(18px, 3vw, 36px) clamp(18px, 3vw, 36px);
 }
 
+.project__capture {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
 .project__image-frame {
+  display: block;
   overflow: hidden;
   border-radius: var(--radius-md);
   background: var(--bg);
@@ -396,10 +461,69 @@ export default { name: "Projects", components: { UlnaLandscape } };
 }
 
 .project__caption .mono {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: var(--accent);
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.project-viewer {
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 96vh;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow);
+}
+
+.project-viewer::backdrop {
+  background: rgba(3, 7, 11, 0.9);
+}
+
+.project-viewer img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(96vw - 2px);
+  max-height: calc(96vh - 76px);
+  max-height: calc(96dvh - 76px);
+  object-fit: contain;
+}
+
+.project-viewer__bar {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px 6px 16px;
+  gap: 4px;
+}
+
+.project-viewer__bar strong {
+  margin-right: auto;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.project-viewer__bar button {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  background: var(--surface-2);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.project-viewer__bar button:hover {
+  border-color: var(--accent);
 }
 
 .project__stack {

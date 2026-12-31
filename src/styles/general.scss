@@ -47,6 +47,10 @@ html {
   scroll-padding-top: 24px;
 }
 
+html:has(.project-viewer[open]) {
+  overflow: hidden;
+}
+
 body {
   min-height: 100%;
   margin: 0;

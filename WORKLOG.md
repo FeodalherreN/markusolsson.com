@@ -1,5 +1,16 @@
 # Worklog
 
+## 2026-12-31 — Ulna combat screenshots
+
+- Replaced the two gameplay links with a keyboard-accessible image viewer.
+  Updated the project copy, sharing descriptions and no-script gallery link.
+- Captured Cinderwake in the dunes from `jaktlag-20261229/01-jaktlag.mp4`
+  at 3.34 s (1280×800) and Urr the Hollow Voice from
+  `bossar-20261229/02-varldens-bossar.mp4` at 23.54 s (1040×650).
+  Both frames exclude the playtest captions.
+- Lint and the production build passed. Tested image loading, touch controls,
+  keyboard navigation and focus return in Chromium and WebKit at 320–1440 px.
+
 ## 2026-12-22 — Ulna on the portfolio
 
 - Replaced the five-road illustration with the Stonebrook scene and wordmark
